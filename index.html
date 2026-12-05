@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexis Herrera Vegas · iOS</title>
+<style>
+/* VOICE everyday-professional: a native iOS developer showing shipped work, calm and precise
+   IDEA the page behaves like an Apple product page: system type, grouped surfaces, the apps themselves running in device frames
+   PICTURE a row of phones playing real recordings, top of the first screen; each app section repeats it with its own accent
+   COLOUR white / true black, iOS label greys, one accent per app (VibeSell teal, Poker Chips green, GoalFlow indigo)
+   TYPE the system face (SF on Apple devices), Inter as fallback
+   LAYOUT laptop: modest title row, phone row full width, then sections with text across the top and phones beneath; phone: stacked, phones scroll sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--card:light-dark(#f5f5f7,#1c1c1e);--line:light-dark(#d2d2d7,#38383a);--bezel:light-dark(#1d1d1f,#3a3a3c);--a:#0071e3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Inter","Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,"Inter",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:var(--a)}
+p{margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-block:clamp(28px,5vw,64px) 24px}
+.top-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:700;text-wrap:balance}
+.role{font-size:clamp(20px,2.4vw,26px);color:var(--mute);font-weight:500;margin-top:8px;letter-spacing:-.01em}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:16px}
+.links a{text-decoration:none;white-space:nowrap}
+.links a:hover{text-decoration:underline}
+.intro{max-width:68ch;margin-top:20px;color:var(--ink)}
+</style>
+<header class="top wrap">
+  <div class="top-row">
+    <div>
+      <h1>Alexis Herrera Vegas</h1>
+      <div class="role">Native iOS developer, Buenos Aires</div>
+    </div>
+    <nav class="links" aria-label="Contact">
+      <a href="mailto:alexishvegas@gmail.com">alexishvegas@gmail.com</a>
+      <a href="https://linkedin.com/in/alexis-herrera-vegas-344913236">LinkedIn</a>
+    </nav>
+  </div>
+  <p class="intro">I've been building iPhone apps since I was 13 and published more than ten of them on the App Store between 2021 and 2025, each one designed, built and shipped on my own. I build native first: system components, Apple's conventions, and custom motion only where it means something. I'm in my fourth year of Computer Engineering at ITBA.</p>
+</header>
+
+<style>
+.phones{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;scrollbar-width:thin}
+.phone{scroll-snap-align:start;margin:0}
+.dev{position:relative;aspect-ratio:1470/3000}
+.dev video,.dev img.scr{position:absolute;left:5.102%;top:2.2%;width:89.796%;height:95.6%;object-fit:cover;border-radius:12.9% / 5.95%;display:block;background:var(--card)}
+.dev::after{content:'';position:absolute;inset:0;background:url(media2/bezel.png) center/100% 100% no-repeat;pointer-events:none}
+.dev.dark video,.dev.dark img.scr{background:#000}
+.phone figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.4}
+.phone figcaption b{color:var(--ink);font-weight:600}
+.hero{padding-bottom:clamp(24px,4vw,48px)}
+@media(min-width:900px){.hero .phones{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
+@media(max-width:600px){.phones{grid-auto-columns:62%}}
+</style>
+<section class="wrap hero" aria-label="Recent work">
+  <div class="phones">
+    <figure class="phone"><div class="dev"><video src="media2/pc-2-distribute.mp4" autoplay muted loop playsinline preload="auto" aria-label="Poker Chips distributing chips"></video></div><figcaption><b>Poker Chips.</b> Splitting a buy-in into chips for every player.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/vs-analyze.mp4" autoplay muted loop playsinline preload="auto" aria-label="VibeSell analyzing photos"></video></div><figcaption><b>VibeSell.</b> From photos of an item to a listing, with a check in between.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/pc-4-level-up.mp4" autoplay muted loop playsinline preload="auto" aria-label="Poker Chips blind timer moving to the next level"></video></div><figcaption><b>Poker Chips.</b> The blind timer rolling over to the next level.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/mz-ordering.mp4" autoplay muted loop playsinline preload="auto" aria-label="Memorizer sentence ordering exercise"></video></div><figcaption><b>Memorizer.</b> Rebuilding a script by putting its lines back in order.</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.case{padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
+.case-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-bottom:22px}
+.icon{width:60px;height:60px;border-radius:22.5%;flex:none;display:block;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.case h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+.meta{font-size:15px;color:var(--mute);margin-top:4px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(24px,4vw,56px);margin-bottom:28px}
+.lede{font-size:clamp(19px,2vw,21px);line-height:1.45;letter-spacing:-.01em}
+.dec h3{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:8px}
+.dec ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.dec li{padding:12px 14px;background:var(--card);border-radius:12px;font-size:16px;line-height:1.45}
+.dec li b{font-weight:600}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.stack span{font-size:13px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+@media(min-width:900px){.case .phones.five{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}.case .phones.four{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="case wrap" id="poker-chips" style="--a:#30b14c">
+  <div class="case-head">
+    <img class="icon" src="media2/icon-pc.jpg" alt="Poker Chips icon">
+    <div><h2>Poker Chips</h2><div class="meta">Utility for home poker games · iPhone · published 2025 · redesigned December 2026</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <p class="lede">Two tools for a home game: one splits a buy-in into chips for every player from the chips you actually own, the other runs the blind levels, breaks and timer for the table.</p>
+      <p class="note">Originally published on the App Store. I revisited it this month to tighten the layout and add motion, recorded here in the simulator.</p>
+      <div class="stack"><span>SwiftUI</span><span>Core Data</span><span>Light and dark mode</span><span>Numeric and zoom transitions</span></div>
+    </div>
+    <div class="dec">
+      <h3>Design decisions</h3>
+      <ul>
+        <li><b>The result reads at a glance.</b> Each player's card has a bar split by chip value, in the same colors as the dots on each row, so you can check a stack without reading numbers.</li>
+        <li><b>Motion explains the change.</b> Amounts roll in with numeric transitions, the timer digits roll instead of jumping, and the home row zooms into the screen it opens.</li>
+        <li><b>The timer is for across the table.</b> One large number, a ring that drains and ends in red, the time the level ends, and the current and next blinds.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="phones five">
+    <figure class="phone"><div class="dev"><video src="media2/pc-1-home-zoom.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Home screen zooming into Distribute"></video></div><figcaption><b>Home.</b> The row zooms into the tool it opens.</figcaption></figure>
+    <figure class="phone"><div class="dev"><img class="scr" src="media2/pc-setup.jpg" alt="Distribute setup with buy-in, players and chip stack"></div><figcaption><b>Setup.</b> Buy-in, players and the chips on the table.</figcaption></figure>
+    <figure class="phone"><div class="dev dark"><video src="media2/pc-2-distribute-dark.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Distribution results in dark mode"></video></div><figcaption><b>Results, dark.</b> Cards and totals animate in.</figcaption></figure>
+    <figure class="phone"><div class="dev"><img class="scr" src="media2/pc-blinds.jpg" alt="Blinds setup listing levels and breaks"></div><figcaption><b>Blinds.</b> Levels and breaks, generated by Quick Setup.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/pc-3-timer-start.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Starting the blind timer"></video></div><figcaption><b>Timer.</b> Start turns into Pause; the digits roll.</figcaption></figure>
+  </div>
+</section>
+
+<section class="case wrap" id="memorizer" style="--a:#0a72e8">
+  <div class="case-head">
+    <img class="icon" src="media2/icon-mz.jpg" alt="Memorizer icon">
+    <div><h2>Memorizer</h2><div class="meta">AI study app · iPhone · beta, 2025 · redesigned December 2026</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <p class="lede">Add a text you need to know by heart, like a presentation, a poem, lyrics, a script or study notes, and practice it with AI summaries and quizzes and a set of memory exercises until it sticks.</p>
+      <p class="note">Used in beta by friends at university. Recorded with demo content.</p>
+      <div class="stack"><span>SwiftUI</span><span>SwiftData</span><span>OpenAI API</span><span>Own proxy server</span></div>
+    </div>
+    <div class="dec">
+      <h3>Design decisions</h3>
+      <ul>
+        <li><b>The right exercise for the text.</b> A keynote suggests a quiz and sentence ordering; a poem suggests next-word drills, cloze tests and word blur. Every method stays one tap away.</li>
+        <li><b>Results at a glance.</b> A score ring that fills, and every answer marked right or wrong so you know what to practice next.</li>
+        <li><b>Progress worth coming back to.</b> Streaks, accuracy and sessions per day, plus a mastery score on every text.</li>
+        <li><b>No API keys in the app.</b> The AI features go through a small proxy server I built and deployed, so the OpenAI key never ships on the device.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="phones five">
+    <figure class="phone"><div class="dev"><img class="scr" src="media2/mz-home.jpg" alt="Memorizer home with streak, sessions and texts"></div><figcaption><b>Home.</b> Your texts, each with its mastery score.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/mz-summary.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Generating an AI summary"></video></div><figcaption><b>Summary.</b> The key ideas, as a paragraph or bullet points.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/mz-quiz2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Answering an AI quiz and seeing the results"></video></div><figcaption><b>Quiz.</b> Generated from the text, then scored.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/mz-blur.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Word blur exercise"></video></div><figcaption><b>Word blur.</b> Recite, then tap a word to check it.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/mz-stats.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Stats over different time ranges"></video></div><figcaption><b>Stats.</b> Sessions, accuracy and progress over time.</figcaption></figure>
+  </div>
+</section>
+
+<section class="case wrap" id="vibesell" style="--a:#1fb5c4">
+  <div class="case-head">
+    <img class="icon" src="media2/icon-vs.jpg" alt="VibeSell icon">
+    <div><h2>VibeSell</h2><div class="meta">AI resale listings · iPhone · late 2025 to early 2026 · beta</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <p class="lede">Take a few photos of something you want to sell and get a ready-to-post listing, written for the marketplaces you choose, with a price researched online.</p>
+      <p class="note">My most complete app: it reached a solid beta and paused when I left for an exchange semester in Munich. Recorded on my iPhone, with the status bar cleaned up.</p>
+      <div class="stack"><span>SwiftUI</span><span>Core Data</span><span>Firebase AI Logic</span><span>Firestore</span><span>RevenueCat</span></div>
+    </div>
+    <div class="dec">
+      <h3>Design decisions</h3>
+      <ul>
+        <li><b>A check before the AI writes.</b> The app shows what it recognized (brand, model, material, color) and lets you fix any of it, so a wrong guess never reaches the listing.</li>
+        <li><b>Waiting that shows progress.</b> A custom ring with steps that name what's happening, instead of a spinner, through analyzing and generating.</li>
+        <li><b>Prices with their sources.</b> The suggested price links to the sources it came from, so the user can trust it or check it.</li>
+        <li><b>Built to run as a product.</b> Freemium subscriptions with usage quotas, and protections against prompt injection in the AI features.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="phones five">
+    <figure class="phone"><div class="dev"><video src="media2/vs-capture.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Taking photos of a pair of sneakers"></video></div><figcaption><b>Capture.</b> A few photos of the item.</figcaption></figure>
+    <figure class="phone"><div class="dev"><img class="scr" src="media2/vs-review.jpg" alt="Is this correct? screen with the identified item details"></div><figcaption><b>Review.</b> Fix anything the AI got wrong.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/vs-preferences.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Choosing tone and marketplaces, then generating"></video></div><figcaption><b>Preferences.</b> Tone and up to three marketplaces.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/vs-result.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Generated listing details"></video></div><figcaption><b>Listing.</b> Title, description, keywords and price.</figcaption></figure>
+    <figure class="phone"><div class="dev dark"><img class="scr" src="media2/vs-price-dark.jpg" alt="Researched price with its market source, in dark mode"></div><figcaption><b>Price research, dark.</b> Every price shows its sources.</figcaption></figure>
+  </div>
+</section>
+
+
+
+<style>
+.how{padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
+.how h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid3 div{background:var(--card);border-radius:16px;padding:20px}
+.grid3 h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+.grid3 p{font-size:16px;margin:0;color:var(--ink)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.path span{font-size:14px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.path i{font-style:normal;color:var(--mute)}
+@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl .yr{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .tx{color:var(--ink)}
+.how h3.tlh{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:36px 0 0}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:28px 48px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer a{text-decoration:none}
+</style>
+<section class="how wrap" id="how">
+  <h2>How I work</h2>
+  <div class="grid3">
+    <div><h3>Native first</h3><p>I start from Apple's components and patterns, support Dynamic Type so text follows each person's settings, and add custom motion and haptics where they help people understand what just happened.</p></div>
+    <div><h3>Design, then build</h3><p>I sketch the main screens in Figma before writing code, then work out the details in the app itself.</p></div>
+    <div><h3>Every layer of iOS UI</h3><p>I started with storyboards, moved my interfaces into code, then into SwiftUI, so I'm at home in both UIKit and SwiftUI and know when each fits.</p></div>
+  </div>
+  <h3 class="tlh">From 2017 to now</h3>
+  <ol class="tl">
+    <li><span class="yr">2017</span><span class="tx">Started at 13 with Xcode 8 and Swift 3, learning from YouTube and online courses. First builds: a timer and a modal-view test.</span></li>
+    <li><span class="yr">2017 – 2020</span><span class="tx">Mostly small apps to try out what Apple's frameworks could do, like Core Data, in-app purchases and local notifications, plus a few bigger ones: blackjack and other casino games. All for fun, shown to friends on my phone.</span></li>
+    <li><span class="yr">2021</span><span class="tx">First App Store release, a kitesurfing session tracker. Rejected once over its metadata, approved on the second try. I read Apple's App Store Review Guidelines and Human Interface Guidelines and keep up with their changes, and haven't had trouble with review in dozens of submissions since.</span></li>
+    <li><span class="yr">2021 – 2025</span><span class="tx">Published more than ten apps, among the first a randomizer for coin tosses, dice, splitting groups and random points on a map with MapKit. Built in UIKit until 2025, moving my interfaces from storyboards into code along the way.</span></li>
+    <li><span class="yr">2025</span><span class="tx">Switched to SwiftUI with Memorizer and Poker Chips, partly because Dynamic Type and truly native views come much more naturally in it. GoalFlow, shared goals between friends, was my last UIKit app.</span></li>
+    <li><span class="yr">2025 – 2026</span><span class="tx">VibeSell, an AI resale app, through beta.</span></li>
+  </ol>
+  <p class="note" style="margin-top:18px">Poker Chips was published on the App Store along with my earlier apps; Memorizer and VibeSell, my two most recent, stayed in beta. None of my apps are listed today, so everything here is recorded from the running apps.</p>
+</section>
+
+<footer class="wrap">
+  Alexis Herrera Vegas · Buenos Aires · <a href="mailto:alexishvegas@gmail.com">alexishvegas@gmail.com</a> · <a href="https://linkedin.com/in/alexis-herrera-vegas-344913236">LinkedIn</a>
+</footer>
+
+<script>
+{
+  const vids=[...document.querySelectorAll('video')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){vids.forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true;});}
+  else if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{});}else v.pause();});},{threshold:.2});
+    vids.forEach(v=>io.observe(v));
+  }
+}
+</script>
+</body>
+</html>
