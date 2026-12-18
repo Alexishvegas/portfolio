@@ -46,7 +46,7 @@ p{margin:0 0 12px}
       <a href="https://linkedin.com/in/alexis-herrera-vegas-344913236">LinkedIn</a>
     </nav>
   </div>
-  <p class="intro">I've been building iPhone apps since I was 13 and published more than ten of them on the App Store between 2021 and 2025, each one designed, built and shipped on my own. I build native first: system components, Apple's conventions, and custom motion only where it means something. I'm in my fourth year of Computer Engineering at ITBA.</p>
+  <p class="intro">I've been building iOS apps since I was 13 and published more than ten of them on the App Store between 2021 and 2025, each one designed, built and shipped on my own. I build native first: system components, Apple's conventions, and custom motion only where it means something. I'm in my fourth year of Computer Engineering at ITBA.</p>
 </header>
 
 <style>
@@ -59,15 +59,18 @@ p{margin:0 0 12px}
 .phone figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.4}
 .phone figcaption b{color:var(--ink);font-weight:600}
 .hero{padding-bottom:clamp(24px,4vw,48px)}
-@media(min-width:900px){.hero .phones{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
+.herorow{display:grid;gap:clamp(16px,2.4vw,32px)}
+@media(min-width:900px){.herorow{grid-template-columns:minmax(0,2.75fr) minmax(0,3fr);align-items:end}.hero .phones{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0}}
 @media(max-width:600px){.phones{grid-auto-columns:62%}}
 </style>
 <section class="wrap hero" aria-label="Recent work">
-  <div class="phones">
-    <figure class="phone"><div class="dev"><video src="media2/pc-2-distribute.mp4" autoplay muted loop playsinline preload="auto" aria-label="Poker Chips distributing chips"></video></div><figcaption><b>Poker Chips.</b> Splitting a buy-in into chips for every player.</figcaption></figure>
-    <figure class="phone"><div class="dev"><video src="media2/vs-analyze.mp4" autoplay muted loop playsinline preload="auto" aria-label="VibeSell analyzing photos"></video></div><figcaption><b>VibeSell.</b> From photos of an item to a listing, with a check in between.</figcaption></figure>
-    <figure class="phone"><div class="dev"><video src="media2/pc-4-level-up.mp4" autoplay muted loop playsinline preload="auto" aria-label="Poker Chips blind timer moving to the next level"></video></div><figcaption><b>Poker Chips.</b> The blind timer rolling over to the next level.</figcaption></figure>
-    <figure class="phone"><div class="dev"><video src="media2/mz-ordering.mp4" autoplay muted loop playsinline preload="auto" aria-label="Memorizer sentence ordering exercise"></video></div><figcaption><b>Memorizer.</b> Rebuilding a script by putting its lines back in order.</figcaption></figure>
+  <div class="herorow">
+    <figure class="padf"><div class="pad"><video src="media2/mzpad-stats.mp4" autoplay muted loop playsinline preload="auto" aria-label="Memorizer stats dashboard on iPad"></video></div><figcaption><b>Memorizer on iPad.</b> Stats as a dashboard: key numbers, charts side by side, and a sortable table of texts.</figcaption></figure>
+    <div class="phones">
+      <figure class="phone"><div class="dev"><video src="media2/mz-ordering.mp4" autoplay muted loop playsinline preload="auto" aria-label="Memorizer sentence ordering exercise"></video></div><figcaption><b>Memorizer.</b> Putting a script's lines back in order.</figcaption></figure>
+      <figure class="phone"><div class="dev"><video src="media2/pc-2-distribute.mp4" autoplay muted loop playsinline preload="auto" aria-label="Poker Chips distributing chips"></video></div><figcaption><b>Poker Chips.</b> Splitting a buy-in into chips.</figcaption></figure>
+      <figure class="phone"><div class="dev"><video src="media2/vs-analyze.mp4" autoplay muted loop playsinline preload="auto" aria-label="VibeSell analyzing photos"></video></div><figcaption><b>VibeSell.</b> From photos to a listing.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -89,6 +92,50 @@ p{margin:0 0 12px}
 @media(min-width:900px){.case .phones.five{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}.case .phones.four{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
+
+<section class="case wrap" id="memorizer" style="--a:#0a72e8">
+  <div class="case-head">
+    <img class="icon" src="media2/icon-mz.jpg" alt="Memorizer icon">
+    <div><h2>Memorizer</h2><div class="meta">AI study app · iPhone and iPad · beta, 2025 · redesigned December 2026</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <p class="lede">Add a text you need to know by heart, like a presentation, a poem, lyrics, a script or study notes, and practice it with AI summaries and quizzes and a set of memory exercises until it sticks.</p>
+      <p class="note">Used in beta by friends at university. Recorded with demo content.</p>
+      <div class="stack"><span>SwiftUI</span><span>SwiftData</span><span>Swift Charts</span><span>OpenAI API</span><span>Own proxy server</span></div>
+    </div>
+    <div class="dec">
+      <h3>Design decisions</h3>
+      <ul>
+        <li><b>The right exercise for the text.</b> A keynote suggests a quiz and sentence ordering; a poem suggests next-word drills, cloze tests and word blur. Every method stays one tap away.</li>
+        <li><b>Results at a glance.</b> A score ring that fills, and every answer marked right or wrong so you know what to practice next.</li>
+        <li><b>A glance on iPhone, a dashboard on iPad.</b> On the phone, stats are a quick check. On iPad the key numbers run across the top, the charts sit side by side, and a sortable table of texts shows each one's progress next to it.</li>
+        <li><b>No API keys in the app.</b> The AI features go through a small proxy server I built and deployed, so the OpenAI key never ships on the device.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="phones five">
+    <figure class="phone"><div class="dev"><img class="scr" src="media2/mz-home.jpg" alt="Memorizer home with streak, sessions and texts"></div><figcaption><b>Home.</b> Your texts, each with its mastery score.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/mz-summary.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Generating an AI summary"></video></div><figcaption><b>Summary.</b> The key ideas, as a paragraph or bullet points.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/mz-quiz2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Answering an AI quiz and seeing the results"></video></div><figcaption><b>Quiz.</b> Generated from the text, then scored.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/mz-blur.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Word blur exercise"></video></div><figcaption><b>Word blur.</b> Recite, then tap a word to check it.</figcaption></figure>
+    <figure class="phone"><div class="dev"><video src="media2/mz-stats.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Stats over different time ranges"></video></div><figcaption><b>Stats.</b> Sessions, accuracy and progress over time.</figcaption></figure>
+  </div>
+  <h3 class="padh">On iPad</h3>
+  <p class="padp">Designed for the larger screen, not scaled up from the phone. The text you're learning stays at the center, and stats become a dashboard.</p>
+  <ul class="paddec">
+    <li><b>The text stays in view.</b> On iPhone the text is a tap away from the practice options. On iPad it sits in the middle, with your library on one side and mastery and practice methods on the other.</li>
+    <li><b>Layout follows the window, not the device.</b> As the window narrows, the sidebar hides first, then the app switches to the iPhone layout, so Split View and portrait get a layout that fits.</li>
+    <li><b>Stats that tell you what to do next.</b> One period picker drives every chart, and the texts table opens sorted by mastery, weakest first, with that text's progress beside it.</li>
+    <li><b>Blanks that don't give the answer away.</b> In cloze tests every blank has the same width, so its length isn't a hint, and corrections appear in the passage where you made the mistake.</li>
+  </ul>
+  <div class="pads">
+    <figure class="padf"><div class="pad"><video src="media2/mzpad-stats.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Memorizer stats dashboard on iPad, switching time ranges"></video></div><figcaption><b>Stats dashboard.</b> Key numbers, sessions per day, methods, and a sortable table with each text's progress, built with Swift Charts.</figcaption></figure>
+    <figure class="padf"><div class="pad"><video src="media2/mzpad-library.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Memorizer library on iPad with sidebar, text and study methods"></video></div><figcaption><b>Library.</b> Your texts in the sidebar, the text in the middle, and its mastery and study methods on the right.</figcaption></figure>
+    <figure class="padf"><div class="pad dark"><img src="media2/mzpad-stats-dark.jpg" alt="Memorizer stats dashboard on iPad in dark mode"></div><figcaption><b>Dark mode.</b> The same dashboard at night.</figcaption></figure>
+    <figure class="padf"><div class="pad"><img src="media2/mzpad-cloze.jpg" alt="Cloze test results on iPad with the score beside the text"></div><figcaption><b>Cloze results.</b> The text keeps a readable width, with the score and missed words beside it.</figcaption></figure>
+  </div>
+</section>
 
 <section class="case wrap" id="poker-chips" style="--a:#30b14c">
   <div class="case-head">
@@ -116,36 +163,6 @@ p{margin:0 0 12px}
     <figure class="phone"><div class="dev dark"><video src="media2/pc-2-distribute-dark.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Distribution results in dark mode"></video></div><figcaption><b>Results, dark.</b> Cards and totals animate in.</figcaption></figure>
     <figure class="phone"><div class="dev"><img class="scr" src="media2/pc-blinds.jpg" alt="Blinds setup listing levels and breaks"></div><figcaption><b>Blinds.</b> Levels and breaks, generated by Quick Setup.</figcaption></figure>
     <figure class="phone"><div class="dev"><video src="media2/pc-3-timer-start.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Starting the blind timer"></video></div><figcaption><b>Timer.</b> Start turns into Pause; the digits roll.</figcaption></figure>
-  </div>
-</section>
-
-<section class="case wrap" id="memorizer" style="--a:#0a72e8">
-  <div class="case-head">
-    <img class="icon" src="media2/icon-mz.jpg" alt="Memorizer icon">
-    <div><h2>Memorizer</h2><div class="meta">AI study app · iPhone · beta, 2025 · redesigned December 2026</div></div>
-  </div>
-  <div class="cols">
-    <div>
-      <p class="lede">Add a text you need to know by heart, like a presentation, a poem, lyrics, a script or study notes, and practice it with AI summaries and quizzes and a set of memory exercises until it sticks.</p>
-      <p class="note">Used in beta by friends at university. Recorded with demo content.</p>
-      <div class="stack"><span>SwiftUI</span><span>SwiftData</span><span>OpenAI API</span><span>Own proxy server</span></div>
-    </div>
-    <div class="dec">
-      <h3>Design decisions</h3>
-      <ul>
-        <li><b>The right exercise for the text.</b> A keynote suggests a quiz and sentence ordering; a poem suggests next-word drills, cloze tests and word blur. Every method stays one tap away.</li>
-        <li><b>Results at a glance.</b> A score ring that fills, and every answer marked right or wrong so you know what to practice next.</li>
-        <li><b>Progress worth coming back to.</b> Streaks, accuracy and sessions per day, plus a mastery score on every text.</li>
-        <li><b>No API keys in the app.</b> The AI features go through a small proxy server I built and deployed, so the OpenAI key never ships on the device.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="phones five">
-    <figure class="phone"><div class="dev"><img class="scr" src="media2/mz-home.jpg" alt="Memorizer home with streak, sessions and texts"></div><figcaption><b>Home.</b> Your texts, each with its mastery score.</figcaption></figure>
-    <figure class="phone"><div class="dev"><video src="media2/mz-summary.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Generating an AI summary"></video></div><figcaption><b>Summary.</b> The key ideas, as a paragraph or bullet points.</figcaption></figure>
-    <figure class="phone"><div class="dev"><video src="media2/mz-quiz2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Answering an AI quiz and seeing the results"></video></div><figcaption><b>Quiz.</b> Generated from the text, then scored.</figcaption></figure>
-    <figure class="phone"><div class="dev"><video src="media2/mz-blur.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Word blur exercise"></video></div><figcaption><b>Word blur.</b> Recite, then tap a word to check it.</figcaption></figure>
-    <figure class="phone"><div class="dev"><video src="media2/mz-stats.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Stats over different time ranges"></video></div><figcaption><b>Stats.</b> Sessions, accuracy and progress over time.</figcaption></figure>
   </div>
 </section>
 
@@ -182,9 +199,24 @@ p{margin:0 0 12px}
 
 
 <style>
+.padh{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:36px 0 6px}
+.padp{color:var(--mute);max-width:68ch;margin:0 0 18px}
+.paddec{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.paddec li{padding:12px 14px;background:var(--card);border-radius:12px;font-size:16px;line-height:1.45}
+.paddec li b{font-weight:600}
+@media(max-width:760px){.paddec{grid-template-columns:minmax(0,1fr)}}
+.pads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.padf{margin:0}
+.pad{position:relative;aspect-ratio:2620/1900}
+.pad video,.pad img{position:absolute;left:4.962%;top:6.842%;width:90.076%;height:86.316%;display:block;object-fit:cover;border-radius:1.8% / 2.6%;background:var(--card)}
+.pad::after{content:'';position:absolute;inset:0;background:url(media2/bezel-ipad.png) center/100% 100% no-repeat;pointer-events:none}
+.pad.dark video,.pad.dark img{background:#000}
+.padf figcaption{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.4}
+.padf figcaption b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.pads{grid-template-columns:minmax(0,1fr)}}
 .how{padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
 .how h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:22px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grid3 div{background:var(--card);border-radius:16px;padding:20px}
 .grid3 h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
 .grid3 p{font-size:16px;margin:0;color:var(--ink)}
@@ -205,8 +237,9 @@ footer a{text-decoration:none}
   <h2>How I work</h2>
   <div class="grid3">
     <div><h3>Native first</h3><p>I start from Apple's components and patterns, support Dynamic Type so text follows each person's settings, and add custom motion and haptics where they help people understand what just happened.</p></div>
-    <div><h3>Design, then build</h3><p>I sketch the main screens in Figma before writing code, then work out the details in the app itself.</p></div>
-    <div><h3>Every layer of iOS UI</h3><p>I started with storyboards, moved my interfaces into code, then into SwiftUI, so I'm at home in both UIKit and SwiftUI and know when each fits.</p></div>
+    <div><h3>Design with a method</h3><p>I sketch the main screens in Figma before writing code, and for bigger changes I write down each decision, what I rejected and the trade-off. In ITBA's Human-Computer Interaction course I prototyped a wallet app for web and mobile, then ran heuristic evaluations and user surveys.</p></div>
+    <div><h3>Built as products</h3><p>I build my apps as products, not exercises. The ones I published, I priced and sold, and I used App Store analytics to change their icons and screenshots. For VibeSell's beta, I capped AI usage from the start so costs would stay under control.</p></div>
+    <div><h3>Used to working in teams</h3><p>Outside my own apps, I've built more than ten team projects at ITBA, in groups of two to six. The largest was a financial manager for small companies, built by six of us and demoed every two weeks.</p></div>
   </div>
   <h3 class="tlh">From 2017 to now</h3>
   <ol class="tl">
